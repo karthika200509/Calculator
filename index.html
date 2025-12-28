@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Math Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="math-overlay" id="math-bg">
+        <div class="symbol" style="top:15%; left:12%">∫</div>
+        <div class="symbol" style="top:25%; left:85%">π</div>
+        <div class="symbol" style="top:75%; left:18%">√</div>
+        <div class="symbol" style="top:85%; left:70%">Σ</div>
+        <div class="symbol" style="top:45%; left:92%">∞</div>
+        <div class="symbol" style="top:60%; left:5%">Δ</div>
+    </div>
+
+    <div class="calculator">
+        <div class="display">
+            <div id="previous-operand"></div>
+            <div id="current-operand">0</div>
+        </div>
+        <div class="buttons">
+            <button class="col-2 alt" onclick="clearDisplay()">AC</button>
+            <button class="alt" onclick="deleteNumber()">DEL</button>
+            <button class="op" onclick="chooseOperation('÷')">÷</button>
+            
+            <button class="num" onclick="appendNumber('7')">7</button>
+            <button class="num" onclick="appendNumber('8')">8</button>
+            <button class="num" onclick="appendNumber('9')">9</button>
+            <button class="op" onclick="chooseOperation('×')">×</button>
+            
+            <button class="num" onclick="appendNumber('4')">4</button>
+            <button class="num" onclick="appendNumber('5')">5</button>
+            <button class="num" onclick="appendNumber('6')">6</button>
+            <button class="op" onclick="chooseOperation('-')">-</button>
+            
+            <button class="num" onclick="appendNumber('1')">1</button>
+            <button class="num" onclick="appendNumber('2')">2</button>
+            <button class="num" onclick="appendNumber('3')">3</button>
+            <button class="op" onclick="chooseOperation('+')">+</button>
+            
+            <button class="num" onclick="appendNumber('0')">0</button>
+            <button class="num" onclick="appendNumber('.')">.</button>
+            <button class="eq" onclick="compute()">=</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

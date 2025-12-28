@@ -1,0 +1,114 @@
+:root {
+    --bg-dark: #0a0b1e;
+    --calc-glass: rgba(15, 15, 25, 0.85);
+    --num-bright: #00f2ff; /* Neon Cyan */
+    --op-bright: #ff007f;  /* Neon Pink */
+    --eq-bright: #ff00809c;  /* Neon Green */
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-dark);
+    /* Creates a mathematical graph paper effect */
+    background-image: 
+        linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+}
+
+/* Background Symbols */
+.math-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    font-size: 2.5rem;
+    color: rgba(0, 242, 255, 0.15);
+}
+
+.symbol {
+    position: absolute;
+    transition: transform 0.2s ease-out;
+}
+
+/* Calculator Container */
+.calculator {
+    background: var(--calc-glass);
+    backdrop-filter: blur(25px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 242, 255, 0.1);
+    width: 340px;
+}
+
+/* Display */
+.display {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    text-align: right;
+    border: 1px solid rgba(0, 242, 255, 0.3);
+    box-shadow: inset 0 0 15px rgba(0, 242, 255, 0.2);
+}
+
+#current-operand { 
+    font-size: 3rem; 
+    color: var(--num-bright); 
+    text-shadow: 0 0 12px var(--num-bright);
+    margin: 0;
+}
+
+#previous-operand { 
+    font-size: 1.2rem; 
+    color: rgba(255, 255, 255, 0.4); 
+    min-height: 1.5rem; 
+}
+
+/* Buttons */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+button {
+    height: 65px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button.num { color: var(--num-bright); }
+button.op { color: var(--op-bright); text-shadow: 0 0 8px var(--op-bright); }
+button.eq { 
+    background: var(--eq-bright); 
+    color: #000; 
+    grid-column: span 2; 
+    box-shadow: 0 0 25px var(--eq-bright);
+}
+button.alt { color: #ff9d00; }
+button.col-2 { grid-column: span 2; }
+
+button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.08);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+button:active { transform: scale(0.9); }
